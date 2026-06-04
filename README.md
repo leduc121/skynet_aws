@@ -11,8 +11,9 @@
 ## 📋 Table of Contents
 
 - [Overview](#-overview)
-- [Features](#-features)
 - [Architecture](#-architecture)
+- [Features](#-features)
+- [Architecture](#-architecture-1)
 - [Tech Stack](#-tech-stack)
 - [Project Structure](#-project-structure)
 - [Getting Started](#-getting-started)
@@ -33,6 +34,22 @@ Hurricane Monitor is a comprehensive storm tracking and prediction system that p
 - **Weather Integration**: Real-time weather data from OpenWeatherMap
 
 **Live Demo**: [skynethurricane.com](skynethurricane.com)
+
+---
+
+## 🗺️ Architecture
+
+<img width="900" height="405" alt="Image" src="https://github.com/user-attachments/assets/4697b78c-4893-4465-8c75-c8ea1bf464d7" />
+
+The diagram above illustrates the full AWS cloud architecture powering Hurricane Monitor, including:
+
+- **Web Delivery**: Route 53 + CloudFront CDN serving the React frontend from S3
+- **Data Processing**: Lambda functions for storm prediction and data crawling, backed by dedicated S3 buckets for models and storm data
+- **Application Integration**: API Gateway + Lambda for fetching recent storm data
+- **Automation**: EventBridge scheduler triggering the web crawler for storm data updates
+- **Security**: AWS Secrets Manager for API key management
+- **Logs & Metrics**: Amazon CloudWatch for monitoring
+- **CI/CD Pipeline**: AWS CodePipeline with CodeBuild, staging deployment, manual approval gate, and production deployment
 
 ---
 
